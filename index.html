@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sport Sim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07061a;--panel:#12113a;--line:#2e2c78;--ink:#f4f6ff;--ink2:#b9c2e6;--muted:#7e89b8;
+  --gold:#ffd200;--green:#4cff7a;--red:#ff3b30;--amber:#ffb12b;
+  --px:"Press Start 2P",ui-monospace,Menlo,monospace;--body:"VT323",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.25}
+body{background:radial-gradient(ellipse at 50% -20%,#3a1f7a 0%,transparent 60%),
+  repeating-linear-gradient(0deg,#08071e 0 4px,#0a0924 4px 8px),var(--bg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.marquee{text-align:center;border:4px solid #000;outline:4px solid var(--gold);background:#03050f;padding:24px 10px 18px;
+  box-shadow:0 0 0 8px #000,0 0 40px #7a3dff55}
+.pre{font-family:var(--px);font-size:9px;letter-spacing:3px;color:var(--ink2)}
+.logo{font-family:var(--px);font-size:clamp(26px,8vw,76px);line-height:1.1;margin:12px 0 8px;letter-spacing:4px;color:#fff;
+  text-shadow:4px 4px 0 #ff3b30,8px 8px 0 #000,-2px -2px 0 #3d8bff}
+.sub{font-family:var(--px);font-size:11px;letter-spacing:3px;color:#57e4ff}
+.press{font-family:var(--px);font-size:11px;color:var(--gold);margin-top:14px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.press{animation:none}}
+h2{font-family:var(--px);font-size:13px;color:var(--gold);margin:28px 0 12px;letter-spacing:2px;text-shadow:3px 3px 0 #000}
+h2 small{font-family:var(--body);font-size:17px;color:var(--muted);letter-spacing:0;margin-left:8px;text-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.cart{background:var(--panel);border:4px solid #000;outline:3px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cart:hover{outline-color:var(--c)}
+.top{display:flex;gap:12px;align-items:center}
+.top img{width:96px;height:96px;image-rendering:pixelated;border:3px solid #000;background:#000;flex:none}
+.nm{font-family:var(--px);font-size:22px;color:var(--c);text-shadow:3px 3px 0 #000}
+.tag{font-family:var(--px);font-size:7px;color:var(--ink2);margin-top:6px;letter-spacing:1px}
+.st{display:inline-block;font-family:var(--px);font-size:7px;padding:4px 6px;border:2px solid #000;color:#000;margin-top:8px}
+.st.ok{background:var(--green)} .st.bad{background:var(--red);color:#fff} .st.none{background:#9aa6c9}
+.play{display:block;text-align:center;font-family:var(--px);font-size:11px;padding:12px 8px;text-decoration:none;
+  background:var(--c);color:#000;border:4px solid #000;box-shadow:4px 4px 0 #000}
+.play:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.play.off{background:#333;color:#888;box-shadow:none;pointer-events:none}
+.links{display:grid;gap:4px}
+.links a,.links span{display:flex;justify-content:space-between;gap:10px;color:var(--ink);text-decoration:none;
+  border-bottom:1px dashed #23226a;padding:3px 0}
+.links a:hover{color:var(--gold)} .links .age{color:var(--muted)} .links .old{color:var(--amber)} .links .gone{color:var(--muted)}
+.meta{font-size:17px;color:var(--muted)} .meta a{color:var(--ink2)}
+.note{border:3px dashed var(--red);padding:10px;margin-top:20px;font-size:18px}
+footer{color:var(--muted);font-size:16px;margin:26px 0 10px;text-align:center}
+</style></head><body><div class="wrap">
+<header class="marquee"><div class="pre">ONE CLICK · FIVE SIMS</div><div class="logo">SPORT SIM</div>
+<div class="sub">5-IN-1 CARTRIDGE · SUN NOV 29, 2026</div>
+<div class="press">SELECT YOUR GAME</div></header>
+<h2>SELECT YOUR GAME <small>5 OF 5 SIMS RAN CLEAN · ages are when each page was last rebuilt</small></h2>
+<section class="grid"><article class="cart" style="--c:#3d8bff"><div class="top"><img src="nhlsim/launcher/icon/nhl.png" alt=""><div><div class="nm">NHL</div><div class="tag">16-BIT RINK</div><span class="st ok">RAN CLEAN</span></div></div><a class="play" href="nhlsim/reports/nhl_16bit.html">&#9654; PLAY NHL</a><div class="links"><a href="nhlsim/reports/nhl_16bit.html"><span>RINK PAGE</span><span class="age">24h ago</span></a><a href="nhlsim/reports/arena.md"><span>ARENA BAKE-OFF</span><span class="age old">8d ago</span></a></div><div class="meta">last run 2026-11-28 11:00 · 2m 44s</div></article><article class="cart" style="--c:#ff7a00"><div class="top"><img src="nbasim/launcher/icon/nba_jam.png" alt=""><div><div class="nm">NBA</div><div class="tag">JAM</div><span class="st ok">RAN CLEAN</span></div></div><a class="play" href="nbasim/reports/nba_jam.html">&#9654; PLAY NBA</a><div class="links"><a href="nbasim/reports/nba_jam.html"><span>JAM PAGE</span><span class="age">33m ago</span></a></div><div class="meta">last run 2026-11-28 11:01 · 0m 49s</div></article><article class="cart" style="--c:#ff4fd8"><div class="top"><img src="cbbsim/launcher/icon/cbb.png" alt=""><div><div class="nm">CBB</div><div class="tag">COLLEGE HOOPS</div><span class="st ok">RAN CLEAN</span></div></div><a class="play" href="cbbsim/reports/cbb.html">&#9654; PLAY CBB</a><div class="links"><a href="cbbsim/reports/cbb.html"><span>SLATE PAGE</span><span class="age">24h ago</span></a></div><div class="meta">last run 2026-11-28 11:01 · 0m 02s</div></article><article class="cart" style="--c:#7dff4a"><div class="top"><img src="nflsim/launcher/icon/nfl.png" alt=""><div><div class="nm">NFL</div><div class="tag">8-BIT GRIDIRON</div><span class="st ok">RAN CLEAN</span></div></div><a class="play" href="nflsim/reports/nfl_arcade.html">&#9654; PLAY NFL</a><div class="links"><a href="nflsim/reports/nfl_arcade.html"><span>GRIDIRON PAGE</span><span class="age">24h ago</span></a><a href="sim/reports/cards/nfl_2026_w12.html"><span>SETUP CARDS</span><span class="age">24h ago</span></a><a href="nflsim/reports/weekly.html"><span>WEEKLY EXPLORER</span><span class="age">24h ago</span></a><a href="nflsim/reports/edgewatch.html"><span>EDGE WATCH</span><span class="age">24h ago</span></a></div><div class="meta">last run 2026-11-28 11:04 · 2m 58s</div></article><article class="cart" style="--c:#ffd200"><div class="top"><img src="cfbsim/launcher/icon/cfb.png" alt=""><div><div class="nm">CFB</div><div class="tag">GAMEDAY</div><span class="st ok">RAN CLEAN</span></div></div><a class="play" href="cfbsim/reports/cfb_arcade.html">&#9654; PLAY CFB</a><div class="links"><a href="cfbsim/reports/cfb_arcade.html"><span>GAMEDAY</span><span class="age">24h ago</span></a><a href="sim/reports/cards/cfb_2026_w13.html"><span>SETUP CARDS</span><span class="age">24h ago</span></a><a href="cfbsim/reports/weekly.html"><span>WEEKLY EXPLORER</span><span class="age">24h ago</span></a><a href="cfbsim/reports/dashboard.html"><span>DASHBOARD</span><span class="age old">44d ago</span></a></div><div class="meta">last run 2026-11-28 11:04 · 0m 43s</div></article></section>
+<div class="note">THE CLOSING LINE STILL HOLDS EVERY BELT. In every sport's backtest the market beats the models.
+A model-vs-line gap is a second opinion, not an edge. Paper bets are not advice.</div>
+<footer>GENERATED 2026-11-29 11:22 AM · AMBER AGE = PAGE OLDER THAN 36 HOURS ·
+RUN ONE SPORT: sportsim.command nhl · HUB ONLY: sportsim.command --hub</footer>
+</div></body></html>
