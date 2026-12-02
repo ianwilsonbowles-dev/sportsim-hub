@@ -66,7 +66,7 @@ th { color:#00f0ff; }
 <h1>CFB WEEKLY</h1>
 <div class="sub">every week's games — the market, both variants, and what
 actually happened. Acid yellow = the market; bold acid-yellow cell = that game's most
-accurate number. Backtest seasons are out-of-fold · built 2026-11-29 11:29</div>
+accurate number. Backtest seasons are out-of-fold · built 2026-12-01 19:09</div>
 <div class="panel" id="current"></div>
 <div class="panel" id="detail"><h2>Game detail</h2>
 <div class="fine">Click ANY game row: THE GAP needle, the graded model table,
@@ -196,19 +196,23 @@ function current() {
   const games = [...c.games].sort((a, b) => (b.study || 0) - (a.study || 0));
   const starred = games.filter(g => (g.study || 0) >= P.study_threshold).length;
   let h = `<h2>slate — ${c.season} week ${c.week}</h2>` +
-    `<div class="fine">Sorted by what deserves study (mined stories).
+    `<div class="fine">Sorted by what deserves study (mined stories). Game-day player availability is unavailable.
      <span class="star">★</span> = at least one rule genuinely fired
      (${starred} of ${games.length}). Click ANY row for the detail panel; the
      week board below reaches every past game.</div>` +
     '<div class="table-scroll"><table>' +
     "<tr><th></th><th>game</th><th>day</th><th>line</th><th>model</th>" +
-    "<th>total l/m</th><th>stories</th></tr>";
+    "<th>total l/m</th><th>stories &amp; roster</th></tr>";
   for (const g of games) {
     const study = (g.study || 0) >= P.study_threshold;
     const badges = (g.stories || []).map(s =>
       `<span class="tag" title="${esc(s.headline)}">${esc(s.tag)} ${s.score}</span>`);
     if (!badges.length && g.verdict)
       badges.push(`<span class="tag dim">${esc(g.verdict)}</span>`);
+    for (const [team, receipt] of Object.entries(g.roster || {})) {
+      if (receipt.share_usage_pit != null)
+        badges.push(`<span class="tag dim" title="Estimated from preseason production and portal data">${esc(team)} ${Math.round(100 * receipt.share_usage_pit)}% usage returning</span>`);
+    }
     h += `<tr data-gid="${g.game_id}" class="${study ? "study" : ""}">` +
       `<td class="star">${study ? "★" : ""}</td>` +
       `<td>${g.away} @ ${g.home}</td><td class="fine">${g.gameday}</td>` +
